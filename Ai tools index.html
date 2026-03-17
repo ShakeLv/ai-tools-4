@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website with Cookie Banner</title>
+  <style>
+    /* ===== Cookie Banner Styles ===== */
+    #cookie-banner {
+      position: fixed;
+      bottom: 80px; /* slightly higher from bottom */
+      left: 50%;
+      transform: translateX(-50%);
+      background: #F0FAFC;  /* light water color */
+      color: #000000;       /* black text */
+      padding: 20px;
+      z-index: 9999;
+      font-size: 16px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      border-radius: 10px;
+      width: 80%;          /* wider */
+      max-width: 800px;    /* optional max width */
+      min-height: 120px;   /* taller */
+      text-align: center;
+    }
+    #cookie-banner p {
+      margin: 0 0 10px 0;
+    }
+    #cookie-banner a {
+      color: #4CAF50;
+      text-decoration: underline;
+    }
+    .cookie-buttons button {
+      margin: 5px 5px 0 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    #allow-cookies { background: #4CAF50; color: white; }
+    #deny-cookies { background: #f44336; color: white; }
+    #cookie-settings { background: #555; color: white; }
+
+    /* ===== Modal Styles ===== */
+    #cookie-settings-modal {
+      display: none;
+      position: fixed;
+      top: 40%; /* slightly higher than center */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #F0FAFC;
+      color: #000;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      z-index: 10000;
+      max-width: 400px;
+      text-align: left;
+    }
+    #cookie-settings-modal button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      border: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Your Content ===== -->
+  <div style="padding-left: 10px;">
+  <h1>Welcome to My Website</h1>
+  <p>Here is some sample content.</p>
+</div>
+
+  <!-- ===== Cookie Banner ===== -->
+  <div id="cookie-banner">
+    <p>
+      We use cookies to run our website, analyze your use of our services, manage your online preferences & personalize ad content. By accepting our cookies, you'll get relevant content and social media features, personalized ads, and an enhanced browsing experience. To manage your choices, click "Cookie Settings." Necessary cookies are required for the core website functionality and cannot be rejected. For more information, see our <a href="#">Cookie Policy</a>.
+    </p>
+    <div class="cookie-buttons">
+      <button id="allow-cookies">Allow all cookies</button>
+      <button id="deny-cookies">Deny all</button>
+      <button id="cookie-settings">Cookie settings</button>
+    </div>
+  </div>
+
+  <!-- ===== Cookie Settings Modal ===== -->
+  <div id="cookie-settings-modal">
+    <h3>Cookie Settings</h3>
+    <p>Select which cookies you want to allow:</p>
+    <label><input type="checkbox" checked disabled> Necessary cookies (always on)</label><br>
+    <label><input type="checkbox" id="analytics-cookies"> Analytics cookies</label><br>
+    <label><input type="checkbox" id="marketing-cookies"> Marketing cookies</label><br><br>
+    <button id="save-settings">Save Settings</button>
+    <button id="close-settings">Close</button>
+  </div>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    const banner = document.getElementById("cookie-banner");
+    const modal = document.getElementById("cookie-settings-modal");
+
+    // Show modal
+    document.getElementById("cookie-settings").onclick = function() {
+      modal.style.display = "block";
+    };
+
+    // Close modal
+    document.getElementById("close-settings").onclick = function() {
+      modal.style.display = "none";
+    };
+
+    // Save settings
+    document.getElementById("save-settings").onclick = function() {
+      const analytics = document.getElementById("analytics-cookies").checked;
+      const marketing = document.getElementById("marketing-cookies").checked;
+
+      localStorage.setItem("cookieConsent", JSON.stringify({
+        necessary: true,
+        analytics: analytics,
+        marketing: marketing
+      }));
+
+      alert("Your cookie preferences are saved!");
+      modal.style.display = "none";
+      banner.style.display = "none";
+    };
+
+    // Allow or deny all cookies
+    document.getElementById("allow-cookies").onclick = function() {
+      localStorage.setItem("cookieConsent", JSON.stringify({
+        necessary: true,
+        analytics: true,
+        marketing: true
+      }));
+      banner.style.display = "none";
+    };
+
+    document.getElementById("deny-cookies").onclick = function() {
+      localStorage.setItem("cookieConsent", JSON.stringify({
+        necessary: true,
+        analytics: false,
+        marketing: false
+      }));
+      banner.style.display = "none";
+    };
+
+    // Hide banner if already saved
+    window.onload = function() {
+      if(localStorage.getItem("cookieConsent")) {
+        banner.style.display = "none";
+      }
+    };
+  </script>
+
+</body>
+</html>
+<title>AI Tools Directory • 50+ Popular Tools 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+html, body{ 
+  margin:0; 
+  padding:0; 
+  font-family:Arial,sans-serif; 
+  background:linear-gradient(to bottom,#f8fbff,#e6f0ff); 
+  min-height:100%; 
+  overflow-x:hidden; 
+}
+
+header { 
+  background:rgba(17,17,17,0.9); 
+  color:white; 
+  text-align:center; 
+  padding:25px; 
+}
+
+/* Search Bar Styling */
+#searchBar {
+  width: 90%;
+  max-width: 520px;
+  padding: 14px 20px;
+  margin: 15px auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+#searchBar:focus {
+  outline: none;
+  border-color: #0066ff;
+  box-shadow: 0 0 0 4px rgba(0,102,255,0.2);
+}
+
+.container { 
+  display:grid; 
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+  gap:20px; 
+  padding:20px; 
+}
+
+.card { 
+  background:rgba(255,255,255,0.95); 
+  padding:20px; 
+  border-radius:12px; 
+  box-shadow:0 4px 15px rgba(0,0,0,0.15); 
+  text-align:center; 
+  transition:transform 0.3s; 
+}
+
+.card:hover { 
+  transform: translateY(-8px); 
+}
+
+.card h2 { 
+  margin-top:0; 
+}
+
+.popularity { 
+  margin:12px 0 15px; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  gap:6px; 
+  font-size:14px; 
+  color:#333; 
+}
+
+.stars { 
+  color:#ffd700; 
+  font-size:18px; 
+  letter-spacing:2px; 
+}
+
+button { 
+  background:#0066ff; 
+  color:white; 
+  border:none; 
+  padding:10px 20px; 
+  border-radius:6px; 
+  cursor:pointer; 
+  font-size:15px; 
+  transition: all 0.3s; 
+}
+
+button:hover { 
+  background:#004ecc; 
+  transform: scale(1.05); 
+}
+
+footer { 
+  text-align:center; 
+  padding:15px; 
+  background:rgba(17,17,17,0.9); 
+  color:white; 
+  margin-top:20px; 
+}
+
+/* Moving Red Line */
+.red-line { 
+  position:fixed; 
+  top:0; 
+  left:-100%; 
+  width:122%; 
+  height:1px; 
+  background:red; 
+  z-index:9999; 
+  animation: moveLine 5s linear infinite; 
+}
+
+@keyframes moveLine { 
+  0%{ left:-100%; } 
+  100%{ left:100%; } 
+}
+
+/* No Results Message */
+#noResults {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  color: #777;
+  font-size: 1.1em;
+  background: rgba(255,255,255,0.7);
+  border-radius: 12px;
+  margin: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- Moving Red Line -->
+<div class="red-line"></div>
+
+<header>
+<h1>AI Tools Directory • 50+ Popular Tools 2026</h1>
+<p>Discover & explore the most popular AI tools by category and popularity</p>
+<input type="text" id="searchBar" placeholder="Search AI tools by name or description...">
+</header>
+
+<!-- Main Tools Grid -->
+<div class="container" id="toolsGrid">
+
+  <!-- Conversational AI -->
+  <div class="card" data-category="conversational">
+    <h2>ChatGPT (OpenAI)</h2>
+    <p>A widely used conversational AI.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://chat.openai.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="conversational">
+    <h2>Gemini (Google)</h2>
+    <p>Google’s main AI interface.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://gemini.google.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="conversational">
+    <h2>Claude (Anthropic)</h2>
+    <p>Handles long text efficiently.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://claude.ai" target="_blank"><button>Visit Tool</button></a>
+  </div>
+<!-- DeepSeek: AI Discovery -->
+<div class="card" data-category="specialized">
+  <h2>DeepSeek</h2>
+  <p>AI tool for deep content discovery and analysis.</p>
+  <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+  <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+  <div class="card" data-category="conversational">
+    <h2>Perplexity AI</h2>
+    <p>AI search engine with real-time answers.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://www.perplexity.ai" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="conversational">
+    <h2>Microsoft Copilot</h2>
+    <p>Integrated Microsoft AI assistant.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://www.microsoft.com/en-us/microsoft-365/copilot" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="conversational">
+    <h2>Grok (xAI)</h2>
+    <p>Real-time AI within X (Twitter).</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://grok.x.ai" target="_blank"><button>Visit Tool</button></a>
+  </div>
+  
+  <div class="card" data-category="creative">
+    <h2>Canva AI</h2>
+    <p>Graphic design with AI.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://www.canva.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+<!-- CapCut -->
+<div class="card" data-category="specialized">
+  <h2>CapCut</h2>
+  <p>AI-powered video editing and creation platform.</p>
+  <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+  <a href="https://www.capcut.com" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Apple AI -->
+<div class="card" data-category="specialized">
+  <h2>Apple AI</h2>
+  <p>Apple’s AI initiatives and tools for smarter devices and apps.</p>
+  <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+  <a href="https://www.apple.com/ai/" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Suno AI -->
+<div class="card" data-category="specialized">
+  <h2>Suno AI</h2>
+  <p>AI music generation platform for creating original tracks.</p>
+  <div class="popularity"><span class="stars">★★★☆☆</span> <small>Emerging</small></div>
+  <a href="https://suno.ai" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Kimi -->
+<div class="card" data-category="specialized">
+  <h2>Kimi</h2>
+  <p>AI assistant and conversational tool for smart interactions.</p>
+  <div class="popularity"><span class="stars">★★★☆☆</span> <small>Emerging</small></div>
+  <a href="https://kimi.com" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Lovable Sire -->
+<div class="card" data-category="specialized">
+  <h2>Lovable Sire</h2>
+  <p>AI-powered tool for creating engaging content and interactions.</p>
+  <div class="popularity"><span class="stars">★★★☆☆</span> <small>Emerging</small></div>
+  <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- American AI -->
+<div class="card" data-category="specialized">
+  <h2>American AI</h2>
+  <p>AI solutions and tools developed for business, research, and innovation in the US.</p>
+  <div class="popularity"><span class="stars">★★★☆☆</span> <small>Emerging</small></div>
+  <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Jasper AI -->
+<div class="card" data-category="paid">
+  <h2>Jasper AI</h2>
+  <p>AI-powered writing assistant for content creation.</p>
+  <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+  <a href="https://www.jasper.ai" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Copy.ai -->
+<div class="card" data-category="paid">
+  <h2>Copy.ai</h2>
+  <p>AI tool for creating marketing copy, emails, and social media content.</p>
+  <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+  <a href="https://www.copy.ai" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Synthesia -->
+<div class="card" data-category="paid">
+  <h2>Synthesia</h2>
+  <p>AI platform to create professional videos from text.</p>
+  <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+  <a href="https://www.synthesia.io" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Runway -->
+<div class="card" data-category="paid">
+  <h2>Runway</h2>
+  <p>AI-powered video editing and creative effects platform.</p>
+  <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+  <a href="https://www.runwayml.com" target="_blank"><button>Visit Tool</button></a>
+</div>
+<!-- Lumen5 -->
+<div class="card" data-category="paid">
+  <h2>Lumen5</h2>
+  <p>AI video creation platform for marketing and social media.</p>
+  <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+  <a href="https://www.lumen5.com" target="_blank"><button>Visit Tool</button></a>
+</div>
+  <div class="card" data-category="conversational">
+    <h2>Hugging Face</h2>
+    <p>Open-source AI models hub.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://huggingface.co" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="conversational">
+    <h2>Pi (Inflection AI)</h2>
+    <p>Conversational personal assistant.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="https://www.inflection.ai/pi" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="conversational">
+    <h2>Mistral AI</h2>
+    <p>European open-source AI models.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="https://www.mistral.ai" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="conversational">
+    <h2>DeepL</h2>
+    <p>Top AI translation tool.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://www.deepl.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <!-- Image, Video, Creative -->
+  <div class="card" data-category="creative">
+    <h2>Midjourney</h2>
+    <p>Premium AI image generation.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://www.midjourney.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="creative">
+    <h2>Runway</h2>
+    <p>AI video generation tool.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://runwayml.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="creative">
+    <h2>ElevenLabs</h2>
+    <p>Voice generation & cloning.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://elevenlabs.io" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="creative">
+    <h2>HeyGen</h2>
+    <p>AI video avatars.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://www.heygen.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="creative">
+    <h2>DALL·E 3 (OpenAI)</h2>
+    <p>AI image generation.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://openai.com/dall-e" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+
+  <div class="card" data-category="creative">
+    <h2>Photoroam</h2>
+    <p>AI photo editing app.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <!-- Productivity & Business -->
+  <div class="card" data-category="productivity">
+    <h2>Notion AI</h2>
+    <p>Workspace & productivity AI.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://www.notion.so" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="productivity">
+    <h2>Grammarly</h2>
+    <p>AI writing assistance.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://www.grammarly.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="productivity">
+    <h2>Otter.ai</h2>
+    <p>Meeting notes & transcription AI.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://otter.ai" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="productivity">
+    <h2>Jasper AI</h2>
+    <p>AI marketing copy generator.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://www.jasper.ai" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="productivity">
+    <h2>Zapier AI</h2>
+    <p>Automate workflows across apps.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Ultra Popular</small></div>
+    <a href="https://zapier.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <!-- Coding & Technical -->
+  <div class="card" data-category="coding">
+    <h2>GitHub Copilot</h2>
+    <p>AI code completion.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Very Popular</small></div>
+    <a href="https://github.com/features/copilot" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="coding">
+    <h2>Tabnine</h2>
+    <p>AI coding assistant.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="https://www.tabnine.com" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <!-- Specialized & Emerging -->
+  <div class="card" data-category="specialized">
+    <h2>Abridge</h2>
+    <p>AI clinical documentation.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+  </div>
+
+  <div class="card" data-category="specialized">
+    <h2>Harvey AI</h2>
+    <p>Legal document automation.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+  </div>
+<div class="card" data-category="specialized">
+    <h2>Pika</h2>
+    <p>An AI video creation platform.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Stable Diffusion (Stability AI)</h2>
+    <p>An open-source image model.</p>
+    <div class="popularity"><span class="stars">★★★★★</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Adobe Firefly</h2>
+    <p>Adobe’s generative AI platform.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Descript</h2>
+    <p>AI-driven video/audio editing.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Suno AI</h2>
+    <p>AI music generation platform.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Ideogram</h2>
+    <p>AI image generation with text.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+    <a href="https://ideogram.ai/" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Kaiber</h2>
+    <p>Video animation AI platform.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Lumen5</h2>
+    <p>AI video creation for marketing.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Murf.ai</h2>
+    <p>AI voiceover generation.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Magic Eraser</h2>
+    <p>AI object removal tool.</p>
+    <div class="popularity"><span class="stars">★★★☆☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+
+<div class="card" data-category="specialized">
+    <h2>Wordtune</h2>
+    <p>AI writing companion.</p>
+    <div class="popularity"><span class="stars">★★★★☆</span> <small>Popular</small></div>
+    <a href="#" target="_blank"><button>Visit Tool</button></a>
+</div>
+</div>
+
+<!-- No Results Message -->
+<div id="noResults">
+No matching AI tools found.<br>Try different keywords!
+</div>
+
+<footer>
+<p>© 2026 AI Tools Directory • All rights reserved</p>
+</footer>
+
+<!-- Tool Search Script (Fixed & Improved) -->
+<script>
+const searchBar = document.getElementById('searchBar');
+const cards = document.querySelectorAll('#toolsGrid .card');
+const noResults = document.getElementById('noResults');
+
+searchBar.addEventListener('input', () => {
+  const query = searchBar.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const name = card.querySelector('h2').textContent.toLowerCase();
+    const desc = card.querySelector('p').textContent.toLowerCase();
+
+    if (query === '' || name.includes(query) || desc.includes(query)) {
+      card.style.display = 'block';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  // Show "no results" only when searching
+  if (query !== '' && visibleCount === 0) {
+    noResults.style.display = 'block';
+  } else {
+    noResults.style.display = 'none';
+  }
+});
+
+// Clear search on load
+window.onload = () => {
+  searchBar.value = '';
+};
+</script>
+
+</body>
+</html>
